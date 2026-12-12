@@ -172,16 +172,20 @@ export function addStyles(css) {
 
 const ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M8 9l8 6M16 9l-8 6"/></svg>';
 export function addLauncher(onOpen) {
+    const undo = [];
+    // 1) entry in the message bar's action menu
     try {
         const h = ctx.ui.registerInputBarAction({ id: 'bogos_xray_open', label: 'Bogos X-Ray', iconSvg: ICON });
         h.onClick(onOpen);
-        return () => { try { h.destroy(); } catch { /* ignore */ } };
-    } catch (e) {
-        console.warn('[bogos-xray] input-bar action unavailable, using a floating button instead', e);
+        undo.push(() => { try { h.destroy(); } catch { /* ignore */ } });
+    } catch (e) { console.warn('[bogos-xray] input-bar action unavailable', e); }
+    // 2) always-visible floating button, so the extension is findable without digging through menus
+    try {
         const b = document.createElement('button');
         b.id = 'sxr_fab'; b.type = 'button'; b.title = 'Bogos X-Ray'; b.textContent = '🛸';
         b.addEventListener('click', onOpen);
         document.body.appendChild(b);
-        return () => b.remove();
-    }
+        undo.push(() => b.remove());
+    } catch (e) { console.warn('[bogos-xray] floating button failed', e); }
+    return () => undo.forEach(f => f());
 }
