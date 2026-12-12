@@ -1,0 +1,9 @@
+{
+  "name": "bogos-xray-lumiverse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/frontend.js --target browser --format esm --minify --outfile dist/frontend.js && bun build src/backend.js --target bun --format esm --outfile dist/backend.js"
+  }
+}

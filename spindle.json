@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "name": "Bogos X-Ray",
+  "identifier": "bogos_xray",
+  "author": "Lumiverse port of BogosXray by BintedBogos (itself a fork of Silly X-Ray by EmotionalCat420)",
+  "github": "https://gitgud.io/BintedBogos/BogosXray",
+  "homepage": "https://gitgud.io/BintedBogos/BogosXray",
+  "permissions": ["generation", "interceptor"],
+  "entry_frontend": "dist/frontend.js",
+  "entry_backend": "dist/backend.js"
+}
